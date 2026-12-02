@@ -182,60 +182,60 @@ void BattlegroundAV::HandleQuestComplete(uint32 questid, Player* player)
     LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed", questid);
     switch (questid)
     {
-    case AV_QUEST_A_SCRAPS1:
-    case AV_QUEST_A_SCRAPS2:
-    case AV_QUEST_H_SCRAPS1:
-    case AV_QUEST_H_SCRAPS2:
-        m_Team_QuestStatus[teamId][0] += 20;
-        if (m_Team_QuestStatus[teamId][0] == 500 || m_Team_QuestStatus[teamId][0] == 1000 || m_Team_QuestStatus[teamId][0] == 1500) //25, 50, 75 turn ins
-        {
-            LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed starting with unit upgrading..", questid);
-            for (BG_AV_Nodes i = BG_AV_NODES_FIRSTAID_STATION; i <= BG_AV_NODES_FROSTWOLF_HUT; ++i)
-                if (m_Nodes[i].OwnerId == player->GetTeamId() && m_Nodes[i].State == POINT_CONTROLLED)
-                {
-                    DePopulateNode(i);
-                    PopulateNode(i);
-                    //maybe this is bad, because it will instantly respawn all creatures on every grave..
-                }
-        }
-        break;
-    case AV_QUEST_A_COMMANDER1:
-    case AV_QUEST_H_COMMANDER1:
-        m_Team_QuestStatus[teamId][1]++;
-        RewardReputationToTeam(teamId, uint32(1 * _avReputationRate), teamId);
-        if (m_Team_QuestStatus[teamId][1] == 30)
-            LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed (need to implement some events here", questid);
-        break;
-    case AV_QUEST_A_COMMANDER2:
-    case AV_QUEST_H_COMMANDER2:
-        m_Team_QuestStatus[teamId][2]++;
-        RewardReputationToTeam(teamId, uint32(1 * _avReputationRate), teamId);
-        if (m_Team_QuestStatus[teamId][2] == 60)
-            LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed (need to implement some events here", questid);
-        break;
-    case AV_QUEST_A_COMMANDER3:
-    case AV_QUEST_H_COMMANDER3:
-        m_Team_QuestStatus[teamId][3]++;
-        RewardReputationToTeam(teamId, uint32(1 * _avReputationRate), teamId);
-        if (m_Team_QuestStatus[teamId][3] == 120)
-            LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed (need to implement some events here", questid);
-        break;
-    case AV_QUEST_A_BOSS1:
-    case AV_QUEST_H_BOSS1:
-        m_Team_QuestStatus[teamId][4] += 9; //you can turn in 10 or 1 item..
-        [[fallthrough]];
-    case AV_QUEST_A_BOSS2:
-    case AV_QUEST_H_BOSS2:
-        m_Team_QuestStatus[teamId][4]++;
-        if (m_Team_QuestStatus[teamId][4] >= 200)
-            LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed (need to implement some events here", questid);
-        break;
-    case AV_QUEST_A_NEAR_MINE:
-    case AV_QUEST_H_NEAR_MINE:
-        m_Team_QuestStatus[teamId][5]++;
-        if (m_Team_QuestStatus[teamId][5] == 28)
-        {
-            LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed (need to implement some events here", questid);
+        case AV_QUEST_A_SCRAPS1:
+        case AV_QUEST_A_SCRAPS2:
+        case AV_QUEST_H_SCRAPS1:
+        case AV_QUEST_H_SCRAPS2:
+            m_Team_QuestStatus[teamId][0] += 20;
+            if (m_Team_QuestStatus[teamId][0] == 500 || m_Team_QuestStatus[teamId][0] == 1000 || m_Team_QuestStatus[teamId][0] == 1500) //25, 50, 75 turn ins
+            {
+                LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed starting with unit upgrading..", questid);
+                for (BG_AV_Nodes i = BG_AV_NODES_FIRSTAID_STATION; i <= BG_AV_NODES_FROSTWOLF_HUT; ++i)
+                    if (m_Nodes[i].OwnerId == player->GetTeamId() && m_Nodes[i].State == POINT_CONTROLLED)
+                    {
+                        DePopulateNode(i);
+                        PopulateNode(i);
+                        //maybe this is bad, because it will instantly respawn all creatures on every grave..
+                    }
+            }
+            break;
+        case AV_QUEST_A_COMMANDER1:
+        case AV_QUEST_H_COMMANDER1:
+            m_Team_QuestStatus[teamId][1]++;
+            RewardReputationToTeam(teamId == TEAM_ALLIANCE ? 730 : 729, uint32(1 * _avReputationRate), teamId);
+            if (m_Team_QuestStatus[teamId][1] == 30)
+                LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed (need to implement some events here", questid);
+            break;
+        case AV_QUEST_A_COMMANDER2:
+        case AV_QUEST_H_COMMANDER2:
+            m_Team_QuestStatus[teamId][2]++;
+            RewardReputationToTeam(teamId == TEAM_ALLIANCE ? 730 : 729, uint32(1 * _avReputationRate), teamId);
+            if (m_Team_QuestStatus[teamId][2] == 60)
+                LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed (need to implement some events here", questid);
+            break;
+        case AV_QUEST_A_COMMANDER3:
+        case AV_QUEST_H_COMMANDER3:
+            m_Team_QuestStatus[teamId][3]++;
+            RewardReputationToTeam(teamId == TEAM_ALLIANCE ? 730 : 729, uint32(1 * _avReputationRate), teamId);
+            if (m_Team_QuestStatus[teamId][3] == 120)
+                LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed (need to implement some events here", questid);
+            break;
+        case AV_QUEST_A_BOSS1:
+        case AV_QUEST_H_BOSS1:
+            m_Team_QuestStatus[teamId][4] += 9; //you can turn in 10 or 1 item..
+            [[fallthrough]];
+        case AV_QUEST_A_BOSS2:
+        case AV_QUEST_H_BOSS2:
+            m_Team_QuestStatus[teamId][4]++;
+            if (m_Team_QuestStatus[teamId][4] >= 200)
+                LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed (need to implement some events here", questid);
+            break;
+        case AV_QUEST_A_NEAR_MINE:
+        case AV_QUEST_H_NEAR_MINE:
+            m_Team_QuestStatus[teamId][5]++;
+            if (m_Team_QuestStatus[teamId][5] == 28)
+            {
+                LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed (need to implement some events here", questid);
 
             if (m_Team_QuestStatus[teamId][6] == 7)
                 LOG_DEBUG("bg.battleground", "BG_AV Quest {} completed (need to implement some events here - ground assault ready", questid);
@@ -517,8 +517,8 @@ void BattlegroundAV::EndBattleground(TeamId winnerTeamId)
 {
     //calculate bonuskills for both teams:
     //first towers:
-    uint8 kills[2] = { 0, 0 }; // 0 = Alliance 1 = Horde
-    uint8 rep[2] = { 0, 0 };   // 0 = Alliance 1 = Horde
+    uint8 kills[2] = {0, 0}; // 0 = Alliance 1 = Horde
+    uint32 rep[2] = {0, 0};  // 0 = Alliance 1 = Horde
 
     if (BattlegroundMgr::IsBGWeekend(GetBgTypeID(true)))
         kills[winnerTeamId] += 4;
