@@ -22,9 +22,9 @@
 #include "GameEventMgr.h"
 #include "GameGraveyard.h"
 #include "GameObject.h"
-#include "ObjectMgr.h"
 #include "Player.h"
 #include "SpellAuras.h"
+#include "WorldConfig.h"
 #include "WorldPacket.h"
 #include "WorldStatePackets.h"
 
